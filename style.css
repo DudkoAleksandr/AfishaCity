@@ -1,3 +1,7 @@
+:root {
+  --red-color: #ff6b77;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -505,7 +509,7 @@ a {
 }
 .level__card.hard.activ {
   background-color: #3b171d;
-  color: #ff6b77;
+  color: var(--red-color);
 }
 .level__card.midle.activ {
   background-color: #3b2e12;
@@ -664,8 +668,8 @@ a {
   top: 14px;
 }
 
-.info__route-input{
-  background-image: url('./img/Input!Date.png');
+.info__route-input {
+  background-image: url("./img/Input!Date.png");
   background-repeat: no-repeat;
   background-position: right 20px center;
 }
@@ -679,4 +683,71 @@ a {
   filter: none;
   opacity: 0;
   cursor: pointer;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+.modal__hidden {
+  display: none;
+}
+.modal__content {
+  max-width: 480px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #1a221e;
+}
+.modal__contents {
+  display: flex;
+  gap: 14px;
+}
+.modal__img {
+  width: 64px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background-color: #3a171c;
+}
+.modal__text-title {
+  color: #f2f7f4;
+  font-family: "Space grotesk";
+  font-size: 22px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.modal__text-main {
+  color: #a4b3aa;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.modal__btn {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+}
+.btn__modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid #3a4d43;
+  background-color: #1e2924;
+  color: #f2f7f4;
+}
+.del__red {
+  color: #170708;
+  background-color: #ff6b77;
+  display: flex;
+  gap: 8px;
 }

@@ -1,5 +1,5 @@
 function render() {
-  // sortRoute();
+  sortRoute();
   eventsBlock.innerHTML = null;
   for (let route of routes) {
     let date = new Date(route.date);
@@ -11,7 +11,14 @@ function render() {
     })
       .format(date)
       .toUpperCase();
-
+    let levelIcon;
+    if (route.level === "Легко") {
+      levelIcon = "EasyIcon.png";
+    } else if (route.level === "Средне") {
+      levelIcon = "midleIcon.png";
+    } else if (route.level === "Сложно") {
+      levelIcon = "hardIcon.png";
+    }
     const html = `
                     <div class="ivent__card">
               <div class="ivent__dates">
@@ -49,7 +56,7 @@ function render() {
                 <div class="ivent__logos">
                   <img
                     class="ivent__logos-logo"
-                    src="./img/EasyIcon.png"
+                    src="./img/${levelIcon}"
                     alt=""
                   />
                   <p class="ivent__logos-text">${route.level}</p>
@@ -91,10 +98,23 @@ function deliteRoute() {
     btnDelRoute.addEventListener("click", () => {
       for (let i = 0; i < routes.length; i++) {
         if (routes[i].id == btnDelRoute.dataset.id) {
-          alert('ТОчно удалить?')
-          routes.splice(i, 1);
-          render();
-          localStorage.setItem("routes", JSON.stringify(routes));
+          if (modal.classList.contains("modal__hidden")) {
+            modal.classList.remove("modal__hidden");
+          }
+          const btnModal = document.querySelector(".btn__modal");
+          btnModal.addEventListener("click", () => {
+            modal.classList.add("modal__hidden");
+          });
+          const btnModalDel = document.querySelector(".del__red");
+          btnModalDel.addEventListener("click", () => {
+            routes.splice(i, 1);
+            modal.classList.add("modal__hidden");
+            render();
+            localStorage.setItem("routes", JSON.stringify(routes));
+          });
+          // confirm('ТОчно удалить?')
+          // routes.splice(i, 1);
+          // render();
         }
       }
     });
@@ -289,7 +309,20 @@ function safeEditRoute(route) {
     delRout.innerHTML = "Очистить";
     imgBtnDel.src = "./img/Button!del.png";
     addRouteBlock.classList.remove("ivents__add-green");
-  
+
     localStorage.setItem("routes", JSON.stringify(routes));
+  }
+}
+
+function cleanLevel() {
+  selectedLevel = "Легко";
+  const levelCard = document.querySelectorAll(".level__card");
+  for (let level of levelCard) {
+    if (level.classList.contains("activ")) {
+      level.classList.remove("activ");
+    }
+    if (level.classList.contains("easy")) {
+      level.classList.add("activ");
+    }
   }
 }

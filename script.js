@@ -46,7 +46,8 @@ btnAddRoute.addEventListener("click", (event) => {
       safeEditRoute(route);
     }
   }
-  render()
+  render();
+  cleanLevel();
 });
 
 levelBlock.addEventListener("click", (event) => {
@@ -79,16 +80,7 @@ delRout.addEventListener("click", (event) => {
   event.preventDefault();
   addRouteBlock.reset();
   maxSymbol.innerHTML = 0;
-  selectedLevel = "Легко";
   addRouteBlock.classList.add("ivents__add-green");
 
-  const levelCard = document.querySelectorAll(".level__card");
-  for (let level of levelCard) {
-    if (level.classList.contains("activ")) {
-      level.classList.remove("activ");
-    }
-    if (level.classList.contains("easy")) {
-      level.classList.add("activ");
-    }
-  }
+  cleanLevel();
 });
