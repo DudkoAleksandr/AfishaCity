@@ -503,6 +503,21 @@ a {
   font-size: 12px;
   font-weight: 650;
 }
+.easy-level {
+  background-color: #173d2a;
+  color: #62f59a;
+}
+.hard-level {
+  background-color: #3b171d;
+  color: var(--red-color);
+}
+.midle-level {
+  background-color: #3b2e12;
+  color: #f5c85f;
+}
+
+
+
 .level__card.easy.activ {
   background-color: #173d2a;
   color: #62f59a;

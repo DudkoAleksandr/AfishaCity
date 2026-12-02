@@ -20,3 +20,4 @@ const imgBtnAdd = document.querySelector(".btn__position-right");
 const imgBtnDel = document.querySelector(".btn__position-del");
 const filterRoute = document.querySelector(".event__stat-title");
 const modal = document.querySelector(".modal");
+const modalContent = document.querySelector(".modal__content");

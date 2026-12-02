@@ -84,3 +84,10 @@ delRout.addEventListener("click", (event) => {
 
   cleanLevel();
 });
+
+modal.addEventListener('click', () => {
+  modal.classList.add("modal__hidden");
+})
+modalContent.addEventListener('click', (event) => {
+event.stopPropagation()
+})

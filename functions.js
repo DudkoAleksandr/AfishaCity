@@ -12,13 +12,19 @@ function render() {
       .format(date)
       .toUpperCase();
     let levelIcon;
+    let levelClass;
+
     if (route.level === "Легко") {
       levelIcon = "EasyIcon.png";
+      levelClass = "easy-level ";
     } else if (route.level === "Средне") {
       levelIcon = "midleIcon.png";
+      levelClass = "midle-level";
     } else if (route.level === "Сложно") {
       levelIcon = "hardIcon.png";
+      levelClass = "hard-level";
     }
+
     const html = `
                     <div class="ivent__card">
               <div class="ivent__dates">
@@ -53,7 +59,7 @@ function render() {
                   alt=""
                 />
                 <p class="ivent__level-title">${route.distance} км</p>
-                <div class="ivent__logos">
+                <div class="ivent__logos ${levelClass}">
                   <img
                     class="ivent__logos-logo"
                     src="./img/${levelIcon}"
